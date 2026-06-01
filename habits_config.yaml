@@ -1,0 +1,78 @@
+# KiCad PCB Design Assistant — Global Memory
+# User habits, preferences, and component inventory
+
+habits:
+  # Package size priority (lower index = higher priority)
+  package_priority:
+    - "0603"
+    - "0805"
+    - "0402"
+    - "1206"
+    - "SOT-23"
+    - "SOT-223"
+    - "SOIC-8"
+    - "LQFP-48"
+    - "QFN-32"
+
+  # Selection preferences
+  price_sensitive: true       # Always prefer cheaper option when specs match
+  inventory_first: true       # Check inventory before searching LCSC
+  prefer_basic_parts: true    # Prefer JLCPCB basic library parts (lower assembly cost)
+
+  # Design preferences
+  board_layers: 2
+  board_thickness: 1.6        # mm
+  min_trace_width: 0.2        # mm
+  min_clearance: 0.2          # mm
+
+# Default component choices
+defaults:
+  bypass_cap:
+    value: "100nF"
+    package: "0603"
+    voltage_rating: "50V"
+    dielectric: "X7R"
+
+  bulk_cap:
+    value: "10uF"
+    package: "0805"
+    voltage_rating: "25V"
+    dielectric: "X5R"
+
+  pullup_resistor:
+    value: "10k"
+    package: "0603"
+    tolerance: "1%"
+
+  led_resistor:
+    value: "1k"
+    package: "0603"
+    tolerance: "1%"
+
+  crystal_load_cap:
+    value: "22pF"
+    package: "0603"
+    dielectric: "NP0/C0G"
+
+  reset_pullup:
+    value: "10k"
+    package: "0603"
+
+  boot0_pulldown:
+    value: "10k"
+    package: "0603"
+
+# Derating rules
+derating:
+  ceramic_capacitor_voltage: 0.5    # Use caps rated 2x the working voltage
+  resistor_power: 0.5                # Use resistors rated 2x the dissipation
+
+# User's existing component inventory
+# Format: {lcsc_id: {quantity, location, notes}}
+inventory:
+  # Example entries - user fills in their stock:
+  # C17497: {quantity: 500, location: "Box A", notes: "10k 0603 1%"}
+  # C307331: {quantity: 200, location: "Box A", notes: "100nF 0603 50V X7R"}
+
+# Design history (auto-populated, most recent first)
+history: []

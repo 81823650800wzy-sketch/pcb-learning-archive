@@ -1,0 +1,41 @@
+{
+  "requirement": "基于 STM32F103C8T6，自动绘制桌面控制系统原理图。系统通过 USB-C 连接 PC，提供 3.3V 供电、状态指示灯、用户可编程 LED、I/O 扩展排针以及 SWD 调试接口。",
+  "project_name": "desktop-control-system",
+  "modules": {
+    "power": {
+      "type": "ldo_3v3",
+      "voltage_in": "5V",
+      "voltage_out": "3.3V",
+      "regulator": "AMS1117-3.3",
+      "bypass_caps": 2
+    },
+    "mcu": {
+      "model": "STM32F103C8T6"
+    },
+    "communication": {
+      "type": "usb_c",
+      "description": "USB-C 用于 PC 通信和 5V 供电"
+    },
+    "actuator": {
+      "type": "led",
+      "led_count": 3,
+      "description": "电源指示灯 + 2个用户可编程LED"
+    },
+    "connector": {
+      "type": "pin_header",
+      "pins": 4,
+      "label": "IO_HEADER",
+      "description": "4路 I/O 扩展排针 (PA0-PA3), 连接外部控制设备"
+    }
+  },
+  "global_nets": {
+    "power": ["+5V", "+3V3"],
+    "ground": ["GND"]
+  },
+  "notes": "桌面控制系统 — USB-C 供电+通信，AMS1117-3.3 稳压，STM32F103C8T6 主控，含 8MHz 晶振、复位电路、BOOT0 下拉、SWD 调试接口、3 颗 LED 指示灯、8 路 I/O 扩展排针。适用于 PC 端外设控制、自动化测试、智能家居控制面板等场景。",
+  "manufacturing": {
+    "target": "jlcpcb",
+    "smt_library": "basic",
+    "board_layers": 2
+  }
+}

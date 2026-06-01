@@ -1,0 +1,77 @@
+components:
+- pins:
+    GND: '1'
+    VIN: '3'
+    VOUT: '2'
+  ref: U1
+  type: regulator
+- pins:
+    '1': '1'
+    '2': '2'
+  ref: C1
+  type: capacitor
+- pins:
+    '1': '1'
+    '2': '2'
+  ref: C2
+  type: capacitor
+- pins:
+    '1': '1'
+    '2': '2'
+  ref: C3
+  type: capacitor
+- ref: U2
+  type: mcu
+- ref: C10
+  type: capacitor
+- ref: C11
+  type: capacitor
+- ref: C12
+  type: capacitor
+- ref: C13
+  type: capacitor
+- ref: C20
+  type: capacitor
+- ref: Y1
+  type: crystal
+- ref: C30
+  type: capacitor
+- ref: C31
+  type: capacitor
+- ref: R1
+  type: resistor
+- ref: SW1
+  type: switch
+- ref: R2
+  type: resistor
+- ref: J2
+  type: connector
+- ref: J3
+  type: connector
+- ref: C40
+  type: capacitor
+- ref: D1
+  type: led
+- ref: R50
+  type: resistor
+- ref: D2
+  type: led
+- ref: R51
+  type: resistor
+- ref: D3
+  type: led
+- ref: R52
+  type: resistor
+- ref: J4
+  type: connector
+created: '2026-06-01T16:19:23.396748'
+modules:
+- power
+- mcu
+- communication
+- actuator
+- connector
+name: desktop-control-system
+requirement: 基于 STM32F103C8T6，自动绘制桌面控制系统原理图。系统通过 USB-C 连接 PC，提供 3.3V 供电、状态指示灯、用户可编程
+  LED、I/O 扩展排针以及 SWD 调试接口。
+status: built
